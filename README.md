@@ -35,3 +35,22 @@ The badge does not imply a public catalog listing.
 The interruption threshold and minimum sleep duration default to 30 minutes.
 Sessions shorter than the minimum do not become the last sleep duration.
 Reconfigure the entry if its in-bed sensor is replaced.
+
+## Nix
+
+The flake packages the integration for NixOS. Add it to
+`services.home-assistant.customComponents`:
+
+```nix
+{
+  inputs.sleep-tracking.url = "github:pschmitt/homeassistant-sleep-tracking";
+
+  # in a NixOS module
+  services.home-assistant.customComponents = [
+    inputs.sleep-tracking.packages.${pkgs.stdenv.hostPlatform.system}.sleep_tracking
+  ];
+}
+```
+
+Or apply `inputs.sleep-tracking.overlays.default` and use
+`pkgs.home-assistant-custom-components.sleep_tracking`.
